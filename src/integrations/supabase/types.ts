@@ -27,6 +27,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answers?: string | null
           cover_letter?: string | null
@@ -80,6 +81,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -97,6 +99,7 @@ export type Database = {
           seeker_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           institution_id: string
@@ -149,6 +152,7 @@ export type Database = {
           verified: boolean
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           contact_name?: string | null
@@ -200,6 +204,7 @@ export type Database = {
           scheduled_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           application_id: string
           created_at?: string
@@ -261,6 +266,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           additional_requirements?: string | null
           category?: string | null
@@ -346,6 +352,7 @@ export type Database = {
           score: number
           seeker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -397,6 +404,7 @@ export type Database = {
           sender_id: string | null
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id?: string | null
@@ -462,6 +470,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -502,6 +511,7 @@ export type Database = {
           phone: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           account_type: string
           avatar_url?: string | null
@@ -536,6 +546,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -571,6 +582,7 @@ export type Database = {
           job_id: string
           seeker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -620,6 +632,7 @@ export type Database = {
           user_id: string
           visible_to_employers: boolean
         }
+        ComputedFields: never
         Insert: {
           cv_path?: string | null
           date_of_birth?: string | null
@@ -674,6 +687,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -706,8 +720,14 @@ export type Database = {
       }
       is_eligible: {
         Args: {
-          j: Database["public"]["Tables"]["jobs"]["Row"]
-          s: Database["public"]["Tables"]["seeker_profiles"]["Row"]
+          j: Omit<
+            Database["public"]["Tables"]["jobs"]["Row"],
+            Database["public"]["Tables"]["jobs"]["ComputedFields"]
+          >
+          s: Omit<
+            Database["public"]["Tables"]["seeker_profiles"]["Row"],
+            Database["public"]["Tables"]["seeker_profiles"]["ComputedFields"]
+          >
         }
         Returns: boolean
       }
