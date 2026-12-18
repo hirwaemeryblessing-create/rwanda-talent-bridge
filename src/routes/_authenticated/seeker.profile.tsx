@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Empty, PageTitle } from "@/components/Kit";
+import { ProfilePage } from "@/components/ProfilePages";
+import { workspaceOptions, pageHead } from "@/lib/workspace";
+import { WorkspaceError, WorkspaceNotFound, WorkspacePending } from "@/components/WorkspaceStatus";
 
 export const Route = createFileRoute("/_authenticated/seeker/profile")({
-  component: () => (<div><PageTitle title="My Profile & CV" /><Empty>This section is not built yet.</Empty></div>),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(workspaceOptions); },
+  head: () => pageHead("My Profile & CV", "Manage qualifications, professional skills and your CV."),
+  errorComponent: WorkspaceError,
+  notFoundComponent: WorkspaceNotFound,
+  pendingComponent: WorkspacePending,
+  component: () => (<ProfilePage />),
 });

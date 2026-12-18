@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Empty, PageTitle } from "@/components/Kit";
+import { SeekerJobs } from "@/components/RecruitmentPages";
+import { workspaceOptions, pageHead } from "@/lib/workspace";
+import { WorkspaceError, WorkspaceNotFound, WorkspacePending } from "@/components/WorkspaceStatus";
 
 export const Route = createFileRoute("/_authenticated/seeker/saved")({
-  component: () => (<div><PageTitle title="Saved Jobs" /><Empty>This section is not built yet.</Empty></div>),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(workspaceOptions); },
+  head: () => pageHead("Saved Jobs", "Your saved employment opportunities."),
+  errorComponent: WorkspaceError,
+  notFoundComponent: WorkspaceNotFound,
+  pendingComponent: WorkspacePending,
+  component: () => (<SeekerJobs saved />),
 });

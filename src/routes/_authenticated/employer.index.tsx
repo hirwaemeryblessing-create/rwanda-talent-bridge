@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Empty, PageTitle } from "@/components/Kit";
+import { EmployerOverview } from "@/components/RecruitmentPages";
+import { workspaceOptions, pageHead } from "@/lib/workspace";
+import { WorkspaceError, WorkspaceNotFound, WorkspacePending } from "@/components/WorkspaceStatus";
 
 export const Route = createFileRoute("/_authenticated/employer/")({
-  component: () => (<div><PageTitle title="Recruitment Analytics" /><Empty>This section is not built yet.</Empty></div>),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(workspaceOptions); },
+  head: () => pageHead("Recruitment Analytics", "Monitor your vacancies and applications."),
+  errorComponent: WorkspaceError,
+  notFoundComponent: WorkspaceNotFound,
+  pendingComponent: WorkspacePending,
+  component: () => (<EmployerOverview />),
 });

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep authenticated workspace reads in `src/lib/workspace.functions.ts` behind bearer authentication and row-level policies; use query options in route loaders so pages share cached data without server secrets in browser code.

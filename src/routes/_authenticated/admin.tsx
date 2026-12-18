@@ -1,6 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Empty, PageTitle } from "@/components/Kit";
+import { AdminPage } from "@/components/AdminPage";
+import { workspaceOptions, pageHead } from "@/lib/workspace";
+import { WorkspaceError, WorkspaceNotFound, WorkspacePending } from "@/components/WorkspaceStatus";
+import { AppShell } from "@/components/AppShell";
+import { requireRole } from "@/lib/guards";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  component: () => (<div><PageTitle title="Admin Console" /><Empty>This section is not built yet.</Empty></div>),
+  beforeLoad: () => requireRole("admin"),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(workspaceOptions); },
+  head: () => pageHead("Admin Console", "Review institutions, accounts and reports."),
+  errorComponent: WorkspaceError,
+  notFoundComponent: WorkspaceNotFound,
+  pendingComponent: WorkspacePending,
+  component: () => (<AppShell><AdminPage /></AppShell>),
 });
